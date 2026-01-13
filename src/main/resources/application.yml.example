@@ -1,0 +1,92 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: Deep-Image-Pai
+
+  # 允许 Bean 定义覆盖（解决 Hikari 配置冲突）
+  main:
+    allow-bean-definition-overriding: true
+
+  # 数据库配置
+  datasource:
+    url: jdbc:mysql://localhost:3306/deep_image_pai?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:your_db_username}
+    password: ${DB_PASSWORD:your_db_password}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # Redis 配置
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: ${REDIS_PASSWORD:your_redis_password}
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+
+  # 文件上传配置
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 50MB
+      max-request-size: 100MB
+
+# 阿里云 OSS 配置
+aliyun:
+  oss:
+    access-key-id: ${ALIYUN_ACCESS_KEY_ID:your_aliyun_access_key_id}
+    access-key-secret: ${ALIYUN_ACCESS_KEY_SECRET:your_aliyun_access_key_secret}
+    bucket: your-bucket-name
+    endpoint: oss-cn-your-region.aliyuncs.com
+    region: cn-your-region
+    path-prefix: deep-image/
+
+# Elasticsearch 配置
+elasticsearch:
+  host: localhost
+  port: 9200
+  scheme: http
+  # 如果开启了认证，请填写用户名和密码
+  # username: elastic
+  # password: ${ELASTICSEARCH_PASSWORD:your_elasticsearch_password}
+
+
+# Embedding API 配置（阿里云 DashScope）
+embedding:
+  api:
+    url: https://dashscope.aliyuncs.com/compatible-mode/v1
+    key: ${EMBEDDING_API_KEY:your_embedding_api_key}
+    model: text-embedding-v4
+    batch-size: 10
+    dimension: 1024
+
+# OCR 服务配置
+ocr:
+  service:
+    url: http://your-ocr-service-url:port/image/detail
+    api-key: ${OCR_API_KEY:your_ocr_api_key}
+    # 请替换为您的公网域名或IP
+    callback-url: ${OCR_CALLBACK_URL:https://your-domain.com/api/ocr/callback}
+    timeout: 60
+    retry-count: 3
+
+# MyBatis 配置
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.suxiaomin.deepimagepai.entity
+
+# 测试配置
+test:
+  # 预签名 URL 测试开关
+  presign:
+    enabled: false
+
+  # 上传流程集成测试开关
+  upload:
+    flow:
+      enabled: false
+      auto-cleanup: true

@@ -1,0 +1,44 @@
+{
+  "settings": {
+    "number_of_shards": 1,
+    "number_of_replicas": 1
+  },
+  "mappings": {
+    "properties": {
+      "image_id": {
+        "type": "keyword"
+      },
+      "title": {
+        "type": "text",
+        "analyzer": "ik_max_word",
+        "fields": {
+          "keyword": {
+            "type": "keyword"
+          }
+        }
+      },
+      "author": {
+        "type": "keyword"
+      },
+      "dynasty": {
+        "type": "keyword"
+      },
+      "themes": {
+        "type": "keyword"
+      },
+      "raw_ocr_detail": {
+        "type": "text",
+        "analyzer": "ik_max_word"
+      },
+      "embedding": {
+        "type": "dense_vector",
+        "dims": 1024,
+        "index": true,
+        "similarity": "cosine"
+      },
+      "created_at": {
+        "type": "date"
+      }
+    }
+  }
+}

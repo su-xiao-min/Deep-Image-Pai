@@ -1,0 +1,19 @@
+package com.suxiaomin.deepimagepai;
+
+import org.mybatis.spring.annotation.MapperScan;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.retry.annotation.EnableRetry;
+import org.springframework.scheduling.annotation.EnableAsync;
+
+@EnableAsync
+@EnableRetry
+@MapperScan("com.suxiaomin.deepimagepai.mapper")
+@SpringBootApplication
+public class DeepImagePaiApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(DeepImagePaiApplication.class, args);
+    }
+
+}
